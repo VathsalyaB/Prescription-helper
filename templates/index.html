@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Prescription Helper</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='hospital.css') }}">
+
+</head>
+<body>
+  <div class="app-container">
+    <header>
+      <h1>Prescription Helper</h1>
+    </header>
+
+    <main>
+
+       <form id="uploadForm" enctype="multipart/form-data">
+        <div class="input-group">
+            <label for="upload">Upload Prescription</label>
+            <input type="file" name="image" id="upload" accept="image/*" required>
+        </div>
+
+        <div class="input-group">
+            <label for="output-type">Choose Output Type</label>
+            <select id="output-type" name="type">
+            <option value="text">Text</option>
+            <option value="visual">Visual</option>
+            <option value="audio">Audio</option>
+            </select>
+        </div>
+
+            <button type="submit">Get Summary</button>
+        </form>
+
+      <div class="right-panel" id="output-display">
+        <!-- Output content will be displayed here -->
+        <p>Select an option to display the output.</p>
+      </div>
+    </main>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+  </div>
+</body>
+</html>
+ 
